@@ -1,0 +1,18 @@
+# visualizer / aquarius♒︎lab
+
+`visualizer.aquariuslab.org` runs Stage 2 of the Theorem A18(c) quotient spine: the live 3D Prototype 1.5.0 physical simulator executing on the exact same fixed-cost particle primitive (Engine 1.4.0) as the headless computer.
+
+Particles circulate inside the 240 x 80 mm cast-PMMA D12 ring (Stage 3 benchtop validation CAD) and the 30 x 15 mm monocrystalline sapphire shadow-hologram core (Stage 4 resonator: 11.7M TOPS/W gate-level and 23,400 TOPS/W gross INT8 at 3 um, 492 TOPS/W gross INT8 at 10 um water in 300 K 3D sim) in strict causal lockstep with live RV32IMA Linux 6.5.12 execution (57.7 s cold boot, 0.00% drift when paused).
+
+The immediate Aquarius dual-wave glyph BIOS splash opens `F2` / `B` setup to sideload custom RV32IMA kernels onto the live prototype, or boots Linux 6.5.12 directly to an interactive `#` shell inside the viewport across both assembled and exploded views.
+
+Guests receive full local execution and OS sideloading with no account required; email sign-in at `account.aquariuslab.org` opens `httpc`-airgapped shell internet (`netget` / `curl`).
+
+## primary links
+
+- live prototype visualizer: https://visualizer.aquariuslab.org
+- headless particle computer: https://computer.aquariuslab.org
+- paper 1.8.0 (148 Lean 4 proofs): https://aquariuslab.org/ (doi:10.5281/zenodo.24756098)
+- prototype 1.5.0 (6.7M x T4 sapphire core): doi:10.5281/zenodo.24665054
+- research ledger: https://aquariuslab.org/research
+- open engine repository: https://github.com/aquariuslab/aquarius

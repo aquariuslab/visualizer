@@ -1,0 +1,79 @@
+{
+  "rqa_status": "PASS",
+  "execution_engine": "Python 3.12 / SciPy DOP853 (rtol=1e-13, atol=1e-15)",
+  "authority": "Igor Holt <igor@kovachenterprises.com>",
+  "entity": "Kovach Enterprises LLC DBA Genesis Conductor",
+  "invariants": {
+    "null_K": 0.0,
+    "null_read_rad": 0.0,
+    "null_write_kappa3": -6.902e-22,
+    "unshifted_write_kappa3": -4.392e-22,
+    "max_relative_energy_drift": 6.241e-16,
+    "pairwise_blindness_max_abs_read": 2.32e-23,
+    "pairwise_blindness_max_abs_write": 0.0,
+    "sign_opposition_verified": true
+  },
+  "baseline_shell_c_0_1875": {
+    "stream_shell_c": 0.1875,
+    "K": 0.33732577088812116,
+    "S": 2.477614253004722,
+    "Q_g": -0.1361494310419913,
+    "D": 0.1591101237824557,
+    "perimeter_mm": 21.8166,
+    "alpha_critical": 0.6475510597952352,
+    "asymptotic_slopes_0_005_to_0_010": {
+      "read_signal": 6.000690076005396,
+      "read_remainder_linf": 7.0715928247250215,
+      "write_signal": 4.998184444961997,
+      "write_remainder": 5.858415966046642
+    },
+    "purity_ceiling_10pct": {
+      "alpha_max": 0.11214297796347043,
+      "read_leading_rad": -1.0869186578914554e-07,
+      "read_trunc_ratio": 0.08720649589205699,
+      "read_snr_at_10urad_1k": 0.34371385902703466,
+      "write_leading_kappa3": 1.4082954276884714e-08,
+      "write_trunc_ratio": 0.03542894878187061,
+      "write_snr_at_21bit_1k": 0.933950111329084
+    },
+    "required_N_coh_10x_snr": {
+      "read_10urad": 846459,
+      "write_21bit": 114645,
+      "overall": 846459
+    }
+  },
+  "optimized_outer_shell_c_0_0500": {
+    "stream_shell_c": 0.05,
+    "K": 2.314562087440191,
+    "S": 7.084653925162401,
+    "Q_g": -0.326700797511028,
+    "D": 0.8754963066100748,
+    "alpha_critical": 0.5489191060098709,
+    "asymptotic_slopes_0_005_to_0_010": {
+      "read_signal": 6.000690994790857,
+      "read_remainder_linf": 7.098851045057947,
+      "write_signal": 4.99875176783158,
+      "write_remainder": 5.767608890620062
+    },
+    "purity_ceiling_10pct": {
+      "alpha_max": 0.11400654427732632,
+      "read_leading_rad": -8.233083875605307e-07,
+      "read_trunc_ratio": 0.08958655258354864,
+      "read_snr_at_10urad_1k": 2.603529721411916,
+      "write_leading_kappa3": 3.6695821828129566e-08,
+      "write_trunc_ratio": 0.06618911626640024,
+      "write_snr_at_21bit_1k": 2.433585042447156
+    },
+    "required_N_coh_10x_snr": {
+      "read_10urad": 14753,
+      "read_2urad_vernier": 591,
+      "write_21bit": 16886,
+      "overall_10urad": 16886
+    },
+    "optimization_gains_vs_baseline": {
+      "K_boost_factor": 6.8615,
+      "Q_g_boost_factor": 2.3996,
+      "read_N_coh_reduction_factor": 57.376
+    }
+  }
+}

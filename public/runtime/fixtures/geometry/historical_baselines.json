@@ -1,0 +1,477 @@
+{
+  "pass_d": {
+    "sha256": "499246321ec088395555fdb7370fe50e22c47e8cf57d7b844e24b06b76d83d19",
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "selected_ladder": null,
+    "probes": null,
+    "rows": {
+      "add8_bit_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 2063644731.5921195,
+        "gross_power_W_rep0": 65.79374082460964,
+        "net_power_W_rep0": 34.854411530667086
+      },
+      "add32_bit_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 495102614.7014609,
+        "gross_power_W_rep0": 65.87963849856362,
+        "net_power_W_rep0": 34.940309204621066
+      },
+      "add8_word_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 13454814431.06425,
+        "gross_power_W_rep0": 66.18240468353262,
+        "net_power_W_rep0": 35.24307538959006
+      },
+      "add32_word_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 6862257203.680958,
+        "gross_power_W_rep0": 65.03238946490342,
+        "net_power_W_rep0": 34.09306017096086
+      },
+      "fib200_200p_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 128313448.2576935,
+        "gross_power_W_rep0": 66.47166487210735,
+        "net_power_W_rep0": 35.53233557816479
+      },
+      "fib200_p13_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 927633075.2235239,
+        "gross_power_W_rep0": 65.50672072370148,
+        "net_power_W_rep0": 34.56739142975892
+      },
+      "add8_bit_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 4135338639.6378193,
+        "gross_power_W_rep0": 130.0278550277758,
+        "net_power_W_rep0": 70.50817331826663
+      },
+      "add32_bit_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 986296125.0270314,
+        "gross_power_W_rep0": 130.9722788945419,
+        "net_power_W_rep0": 71.45259718503274
+      },
+      "add8_word_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 26724348872.33576,
+        "gross_power_W_rep0": 131.20835934884522,
+        "net_power_W_rep0": 71.68867763933606
+      },
+      "add32_word_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 13730510782.644455,
+        "gross_power_W_rep0": 130.20896996281238,
+        "net_power_W_rep0": 70.68928825330323
+      },
+      "fib200_200p_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 256850489.32763836,
+        "gross_power_W_rep0": 132.252422636767,
+        "net_power_W_rep0": 72.73274092725784
+      },
+      "fib200_p13_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": null,
+        "rate_per_s_rep0": 1853713138.7603872,
+        "gross_power_W_rep0": 131.30862167654567,
+        "net_power_W_rep0": 71.78893996703651
+      }
+    }
+  },
+  "pass_g": {
+    "sha256": "b8105ac1f6e4ca7d93591a55c5ec039aac2f834f8c1bf7b73842220571dacda3",
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "selected_ladder": [
+      "51bp_3ch_131k_1M_16k",
+      "52bp_3ch_131k_1M_32k",
+      "54.6bp_4ch_131k_1M_16k_v12",
+      "55.6bp_4ch_131k_1M_32k_v12"
+    ],
+    "probes": {
+      "probe_2p16_psi_2p19_lam": {
+        "Kp": 65536,
+        "Kl": 524288,
+        "Ks": 16384,
+        "Kv": 1,
+        "bits_per_particle": 49.0,
+        "errors": 0,
+        "margin_psi": 23.506456241032996,
+        "margin_lam": 17.138075313807533,
+        "margin_shell": 17.84837568096944,
+        "updates_per_s": 13690216326.679253,
+        "bits_rw_per_s": 670820600007.2833
+      },
+      "probe_2p17_psi_2p19_lam": {
+        "Kp": 131072,
+        "Kl": 524288,
+        "Ks": 16384,
+        "Kv": 1,
+        "bits_per_particle": 50.0,
+        "errors": 0,
+        "margin_psi": 11.595187544232129,
+        "margin_lam": 17.066666666666666,
+        "margin_shell": 18.50963458707026,
+        "updates_per_s": 13579514743.812916,
+        "bits_rw_per_s": 678975737190.6459
+      },
+      "probe_2p17_psi_2p20_lam_32k": {
+        "Kp": 131072,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 1,
+        "bits_per_particle": 52.0,
+        "errors": 0,
+        "margin_psi": 11.628105039034777,
+        "margin_lam": 9.102222222222222,
+        "margin_shell": 9.152858522789215,
+        "updates_per_s": 13341867287.717989,
+        "bits_rw_per_s": 693777098961.3354
+      },
+      "probe_2p17_psi_2p20_lam_32k_v12": {
+        "Kp": 131072,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 12,
+        "bits_per_particle": 55.584962500721154,
+        "errors": 0,
+        "margin_psi": 11.644633972992182,
+        "margin_lam": 8.677966101694915,
+        "margin_shell": 9.057637612535776,
+        "updates_per_s": 11828038138.28692,
+        "bits_rw_per_s": 657461056373.7782
+      },
+      "probe_2p18_psi_2p20_lam_32k": {
+        "Kp": 262144,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 1,
+        "bits_per_particle": 53.0,
+        "errors": 0,
+        "margin_psi": 5.479598662207358,
+        "margin_lam": 9.394495412844037,
+        "margin_shell": 8.96316318331139,
+        "updates_per_s": 12714816366.259161,
+        "bits_rw_per_s": 673885267411.7356
+      },
+      "probe_2p18_psi_2p20_lam_32k_v12": {
+        "Kp": 262144,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 12,
+        "bits_per_particle": 56.584962500721154,
+        "errors": 0,
+        "margin_psi": 5.826458036984353,
+        "margin_lam": 8.714893617021277,
+        "margin_shell": 9.015017329785994,
+        "updates_per_s": 11276009339.90901,
+        "bits_rw_per_s": 638052565656.5328
+      }
+    },
+    "rows": {
+      "passg_51bp_3ch_131k_1M_16k_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 51.0,
+        "rate_per_s_rep0": 11896856570.560095,
+        "gross_power_W_rep0": 65.81176934108775,
+        "net_power_W_rep0": 33.90042598693402
+      },
+      "passg_52bp_3ch_131k_1M_32k_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 52.0,
+        "rate_per_s_rep0": 11901401404.162077,
+        "gross_power_W_rep0": 65.88190895680994,
+        "net_power_W_rep0": 33.9705656026562
+      },
+      "passg_54.6bp_4ch_131k_1M_16k_v12_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 54.584962500721154,
+        "rate_per_s_rep0": 10833326245.557194,
+        "gross_power_W_rep0": 65.7202114056857,
+        "net_power_W_rep0": 33.808868051531974
+      },
+      "passg_55.6bp_4ch_131k_1M_32k_v12_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 55.584962500721154,
+        "rate_per_s_rep0": 10819196119.360123,
+        "gross_power_W_rep0": 65.76371460151914,
+        "net_power_W_rep0": 33.852371247365404
+      },
+      "passg_51bp_3ch_131k_1M_16k_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 51.0,
+        "rate_per_s_rep0": 23782144197.119312,
+        "gross_power_W_rep0": 130.4049676928376,
+        "net_power_W_rep0": 68.88898124599812
+      },
+      "passg_52bp_3ch_131k_1M_32k_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 52.0,
+        "rate_per_s_rep0": 23791711794.07114,
+        "gross_power_W_rep0": 131.60664631976329,
+        "net_power_W_rep0": 70.09065987292381
+      },
+      "passg_54.6bp_4ch_131k_1M_16k_v12_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 54.584962500721154,
+        "rate_per_s_rep0": 21646921388.50847,
+        "gross_power_W_rep0": 131.7365601721126,
+        "net_power_W_rep0": 70.22057372527311
+      },
+      "passg_55.6bp_4ch_131k_1M_32k_v12_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 55.584962500721154,
+        "rate_per_s_rep0": 21621468317.760303,
+        "gross_power_W_rep0": 131.7300057355056,
+        "net_power_W_rep0": 70.21401928866612
+      }
+    }
+  },
+  "pass_h": {
+    "sha256": "ce13e439ceb3f40ef5140bed52316be2c43bc64a480cf1bb9408b1d4904273fe",
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "selected_ladder": [
+      "53bp_3ch_262k_1M_32k",
+      "54bp_3ch_262k_1M_64k",
+      "56.6bp_4ch_262k_1M_32k_v12",
+      "57.6bp_4ch_262k_1M_64k_v12"
+    ],
+    "probes": {
+      "probe_2p18_psi_2p20_lam_32k": {
+        "Kp": 262144,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 1,
+        "bits_per_particle": 53.0,
+        "errors": 0,
+        "max_err_psi_rad": 1.2581095481697572e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 9.525581395348837,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 20.48062501907407,
+        "updates_per_s": 10374890642.78429,
+        "bits_rw_per_s": 549869204067.5674
+      },
+      "probe_2p18_psi_2p20_lam_64k": {
+        "Kp": 262144,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 1,
+        "bits_per_particle": 54.0,
+        "errors": 0,
+        "max_err_psi_rad": 1.209833251553941e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 9.905683192261185,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 10326870766.82366,
+        "bits_rw_per_s": 557651021408.4777
+      },
+      "probe_2p18_psi_2p20_lam_64k_v12": {
+        "Kp": 262144,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 12,
+        "bits_per_particle": 57.584962500721154,
+        "errors": 0,
+        "max_err_psi_rad": 1.2595724662490243e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 9.51451800232288,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 9688880721.220444,
+        "bits_rw_per_s": 557933833005.4393
+      },
+      "probe_2p19_psi_2p20_lam_32k": {
+        "Kp": 524288,
+        "Kl": 1048576,
+        "Ks": 32768,
+        "Kv": 1,
+        "bits_per_particle": 54.0,
+        "errors": 0,
+        "max_err_psi_rad": 1.218610760029544e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 4.917166866746698,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 20.48062501907407,
+        "updates_per_s": 9941172451.754555,
+        "bits_rw_per_s": 536823312394.7459
+      },
+      "probe_2p19_psi_2p20_lam_64k": {
+        "Kp": 524288,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 1,
+        "bits_per_particle": 55.0,
+        "errors": 0,
+        "max_err_psi_rad": 1.275664565120963e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 4.697247706422019,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 9646946451.186409,
+        "bits_rw_per_s": 530582054815.2525
+      },
+      "probe_2p19_psi_2p20_lam_64k_v12": {
+        "Kp": 524288,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 12,
+        "bits_per_particle": 58.584962500721154,
+        "errors": 0,
+        "max_err_psi_rad": 1.2127590877124754e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 4.940892641737032,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 9009403568.497602,
+        "bits_rw_per_s": 527815570214.29535
+      },
+      "probe_2p20_psi_2p20_lam_64k": {
+        "Kp": 1048576,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 1,
+        "bits_per_particle": 56.0,
+        "errors": 0,
+        "max_err_psi_rad": 1.2229995142673455e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 2.449760765550239,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 9255227563.869196,
+        "bits_rw_per_s": 518292743576.67505
+      },
+      "probe_2p20_psi_2p20_lam_64k_v12": {
+        "Kp": 1048576,
+        "Kl": 1048576,
+        "Ks": 65536,
+        "Kv": 12,
+        "bits_per_particle": 59.584962500721154,
+        "errors": 0,
+        "max_err_psi_rad": 1.2156849238710096e-06,
+        "max_err_lam_rad": 3.0428696048756923e-07,
+        "max_err_shell_a": 2.086162567138672e-07,
+        "margin_psi": 2.4645006016847173,
+        "margin_lam": 9.846153846153845,
+        "margin_shell": 10.240156252384223,
+        "updates_per_s": 9054098866.174376,
+        "bits_rw_per_s": 539488141418.82214
+      }
+    },
+    "rows": {
+      "passh_53bp_3ch_262k_1M_32k_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 53.0,
+        "rate_per_s_rep0": 9541021877.099846,
+        "gross_power_W_rep0": 65.62360150376796,
+        "net_power_W_rep0": 34.85740869252324
+      },
+      "passh_54bp_3ch_262k_1M_64k_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 54.0,
+        "rate_per_s_rep0": 9526833273.687,
+        "gross_power_W_rep0": 65.5428131938655,
+        "net_power_W_rep0": 34.77662038262076
+      },
+      "passh_56.6bp_4ch_262k_1M_32k_v12_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 56.584962500721154,
+        "rate_per_s_rep0": 9292772120.296629,
+        "gross_power_W_rep0": 67.00525446227574,
+        "net_power_W_rep0": 36.23906165103101
+      },
+      "passh_57.6bp_4ch_262k_1M_64k_v12_1gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 57.584962500721154,
+        "rate_per_s_rep0": 9294891717.618317,
+        "gross_power_W_rep0": 67.03010178050097,
+        "net_power_W_rep0": 36.263908969256235
+      },
+      "passh_53bp_3ch_262k_1M_32k_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 53.0,
+        "rate_per_s_rep0": 19046243901.18732,
+        "gross_power_W_rep0": 131.8463527268691,
+        "net_power_W_rep0": 71.89137738772297
+      },
+      "passh_54bp_3ch_262k_1M_64k_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 54.0,
+        "rate_per_s_rep0": 19054362817.20268,
+        "gross_power_W_rep0": 132.38675490983883,
+        "net_power_W_rep0": 72.4317795706927
+      },
+      "passh_56.6bp_4ch_262k_1M_32k_v12_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 56.584962500721154,
+        "rate_per_s_rep0": 18489456922.941086,
+        "gross_power_W_rep0": 133.61320875469914,
+        "net_power_W_rep0": 73.65823341555301
+      },
+      "passh_57.6bp_4ch_262k_1M_64k_v12_2gpu": {
+        "repeats": 3,
+        "total_errors": 0,
+        "bits_per_particle": 57.584962500721154,
+        "rate_per_s_rep0": 18501591750.191833,
+        "gross_power_W_rep0": 133.70941041029204,
+        "net_power_W_rep0": 73.7544350711459
+      }
+    }
+  }
+}

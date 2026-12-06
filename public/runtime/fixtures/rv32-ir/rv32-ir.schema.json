@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aquarius RV32IMA Canonical Machine IR Manifest (v1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "isa",
+    "source_commit",
+    "external_wires",
+    "counts",
+    "memory",
+    "bus_io",
+    "arch_state",
+    "blobs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aquarius.rv32ima-ir.v1"
+    },
+    "isa": {
+      "type": "string"
+    },
+    "source_commit": {
+      "type": "string"
+    },
+    "external_wires": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "memory": {
+      "type": "object"
+    },
+    "bus_io": {
+      "type": "object"
+    },
+    "arch_state": {
+      "type": "object"
+    },
+    "native_schedule": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "blobs": {
+      "type": "object"
+    },
+    "levels_sha256": {
+      "type": "string"
+    }
+  }
+}

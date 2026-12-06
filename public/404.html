@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" class="aq-adaptive aq-doc-transitions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<title>not found / aquarius♒︎lab</title>
+<meta name="description" content="that page does not exist on aquarius♒︎lab.">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<meta property="og:site_name" content="aquarius♒︎lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="not found / aquarius♒︎lab">
+<meta property="og:description" content="that page does not exist on aquarius♒︎lab.">
+<meta property="og:image" content="https://aquariuslab.org/og/not-found.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="404 card for aquarius♒︎lab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="not found / aquarius♒︎lab">
+<meta name="twitter:description" content="that page does not exist on aquarius♒︎lab.">
+<meta name="twitter:image" content="https://aquariuslab.org/og/not-found.jpg">
+<meta name="twitter:image:alt" content="404 card for aquarius♒︎lab.">
+<style>
+/* aquarius♒︎lab — canonical shared design system
+ * Single source of truth: ~/Projects/aquariuslab-shared/aquarius.css
+ * Dark (#000000) is default when nothing is sensed; adaptive sections add
+ * class="aq-adaptive" on <html> so light devices render crisp white paper.
+ * Pure neutral obsidian and paper — zero blue cast, zero ornament.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.aq-doc-transitions {
+    view-transition-name: none;
+  }
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Ground & surfaces (pure neutral obsidian, zero blue tint) */
+  --aq-bg: #000000;
+  --aq-surface: #0a0a0a;
+  --aq-surface-inset: #050505;
+  --aq-surface-hover: #141414;
+
+  /* Ink hierarchy (AA/AAA verified on #000000) */
+  --aq-ink-strong: #ffffff;
+  --aq-ink: #e8e8e8;
+  --aq-ink-secondary: #a6a6a6;
+  --aq-ink-muted: #808080;
+
+  /* Architectural hairlines & WCAG 3:1+ control border */
+  --aq-rule: rgba(255, 255, 255, 0.14);
+  --aq-rule-subtle: rgba(255, 255, 255, 0.075);
+  --aq-rule-strong: rgba(255, 255, 255, 0.30);
+  --aq-control-border: #767676;
+
+  /* Scarce optical instrument accent (amber glow from the renders) */
+  --aq-accent: #f0a85a;
+  --aq-accent-ink: #fff4e6;
+  --aq-accent-bg: rgba(240, 168, 90, 0.14);
+  --aq-accent-border: rgba(240, 168, 90, 0.40);
+
+  /* Semantic states */
+  --aq-danger: #f08080;
+  --aq-danger-bg: rgba(240, 128, 128, 0.10);
+  --aq-danger-border: rgba(240, 128, 128, 0.36);
+  --aq-warn: #e8d59b;
+  --aq-warn-rule: #d4a72c;
+  --aq-focus: #ffffff;
+
+  /* Typography */
+  --aq-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --aq-font-serif: "Iowan Old Style", "New York", "Palatino Linotype", Palatino, Georgia, serif;
+  --aq-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Geometry & rhythm */
+  --aq-radius: 6px;
+  --aq-radius-lg: 10px;
+  --aq-control-h: 38px;
+  --aq-btn-compact-h: 32px;
+  --aq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Adaptive document pages follow device light mode with no toggle */
+html.aq-adaptive {
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  html.aq-adaptive {
+    --aq-bg: #ffffff;
+    --aq-surface: #fafafa;
+    --aq-surface-inset: #f4f4f4;
+    --aq-surface-hover: #ececec;
+
+    --aq-ink-strong: #000000;
+    --aq-ink: #171717;
+    --aq-ink-secondary: #525252;
+    --aq-ink-muted: #696969;
+
+    --aq-rule: rgba(0, 0, 0, 0.13);
+    --aq-rule-subtle: rgba(0, 0, 0, 0.065);
+    --aq-rule-strong: rgba(0, 0, 0, 0.30);
+    --aq-control-border: #767676;
+
+    --aq-accent: #9a5710;
+    --aq-accent-ink: #5a3104;
+    --aq-accent-bg: rgba(154, 87, 16, 0.09);
+    --aq-accent-border: rgba(154, 87, 16, 0.34);
+
+    --aq-danger: #b42318;
+    --aq-danger-bg: rgba(180, 35, 24, 0.07);
+    --aq-danger-border: rgba(180, 35, 24, 0.32);
+    --aq-warn: #6b4e00;
+    --aq-warn-rule: #b58400;
+    --aq-focus: #000000;
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  :root {
+    --aq-control-h: 44px;
+    --aq-btn-compact-h: 44px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-height: 100%;
+  background: var(--aq-bg);
+  color: var(--aq-ink);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--aq-font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+body.aq-flex-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--aq-ink-strong);
+  color: var(--aq-bg);
+}
+
+/* Shared keyboard focus treatment */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--aq-focus);
+  outline-offset: 3px;
+}
+
+/* Screen-reader only & notch-safe skip link */
+.aq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.aq-skip {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aq-skip:focus {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  top: calc(8px + env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  z-index: 60;
+  padding: 0 14px;
+  background: var(--aq-ink-strong);
+  color: var(--aq-bg);
+  font: 12px/1.2 var(--aq-font-mono);
+  text-decoration: none;
+  border-radius: var(--aq-radius);
+}
+
+/* ==========================================================================
+ * Shared top navigation bar (.bar)
+ * No border, rule, shadow, or divider under the bar.
+ * Fits one clean horizontal line at 390px phone and wide desktop.
+ * Uses safe centering + inset focus ring so scrolling never clips outlines.
+ * ========================================================================== */
+.bar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  align-items: center;
+  gap: 0 clamp(8px, 2.4vw, 24px);
+  margin: 0;
+  padding:
+    calc(6px + env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    6px
+    max(10px, env(safe-area-inset-left));
+  background: var(--aq-bg);
+  font: clamp(10.5px, 2.75vw, 13px)/1 var(--aq-font-mono);
+  letter-spacing: 0.03em;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.bar::-webkit-scrollbar {
+  display: none;
+}
+
+.bar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--aq-ink-strong);
+  opacity: 0.72;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 150ms var(--aq-ease);
+}
+
+.bar a:hover,
+.bar a:focus-visible,
+.bar a[aria-current="page"] {
+  opacity: 1;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.bar a[aria-current="page"]:not(.home) {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.bar a:focus-visible {
+  outline: 2px solid var(--aq-focus);
+  outline-offset: -3px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.bar .home {
+  min-width: 32px;
+  justify-content: center;
+}
+
+.bar .home:hover {
+  text-decoration: none;
+}
+
+.bar .home svg {
+  display: block;
+}
+
+@media (max-width: 460px) {
+  .bar {
+    gap: 0 clamp(6px, 1.8vw, 10px);
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    font-size: clamp(9.5px, 2.5vw, 11px);
+    letter-spacing: 0.01em;
+  }
+
+  .bar a {
+    padding: 0 1px;
+  }
+
+  .bar .home {
+    min-width: 24px;
+  }
+}
+
+/* Overlay bar variant (apex hero & visualizer canvas — always on dark) */
+.bar.bar--overlay {
+  position: absolute;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.bar.bar--overlay a {
+  color: #ffffff;
+  opacity: 0.86;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+}
+
+.bar.bar--overlay a:hover,
+.bar.bar--overlay a:focus-visible,
+.bar.bar--overlay a[aria-current="page"] {
+  opacity: 1;
+}
+
+.bar.bar--overlay .home {
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.72));
+}
+
+.bar.bar--overlay a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ==========================================================================
+ * Shared document & reference-sheet layout
+ * ========================================================================== */
+.aq-sheet {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding:
+    clamp(36px, 6vw, 72px)
+    max(20px, env(safe-area-inset-right))
+    calc(72px + env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+.aq-sheet--narrow {
+  width: min(640px, 100%);
+}
+
+.aq-sheet--center {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding:
+    24px
+    max(16px, env(safe-area-inset-right))
+    calc(32px + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.aq-kicker {
+  margin: 0 0 14px;
+  color: var(--aq-ink-muted);
+  font: 12px/1.4 var(--aq-font-mono);
+  letter-spacing: 0.06em;
+}
+
+.aq-brand {
+  display: inline;
+  white-space: nowrap;
+}
+
+.aq-brand-glyph {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.06em;
+  vertical-align: -0.18em;
+}
+
+.aq-title {
+  margin: 0;
+  color: var(--aq-ink-strong);
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.aq-lede {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  color: var(--aq-ink-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.aq-section-heading {
+  margin: 0 0 16px;
+  color: var(--aq-ink-muted);
+  font: 11.5px/1.4 var(--aq-font-mono);
+  letter-spacing: 0.08em;
+}
+
+.aq-link {
+  color: var(--aq-ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--aq-rule-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 140ms var(--aq-ease);
+}
+
+.aq-link:hover {
+  text-decoration-color: var(--aq-ink-strong);
+}
+
+/* Key-value metadata table (api, mcp, consent) */
+.aq-meta {
+  margin: 36px 0 0;
+  border-top: 1px solid var(--aq-rule);
+  border-bottom: 1px solid var(--aq-rule);
+}
+
+.aq-meta-row {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.aq-meta-row + .aq-meta-row {
+  border-top: 1px solid var(--aq-rule-subtle);
+}
+
+.aq-meta dt {
+  margin: 0;
+  color: var(--aq-ink-muted);
+  font: 12px/1.6 var(--aq-font-mono);
+  letter-spacing: 0.04em;
+}
+
+.aq-meta dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--aq-font-mono);
+  color: var(--aq-ink);
+}
+
+/* Technical entries list (api routes, mcp tools) */
+.aq-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--aq-rule);
+}
+
+.aq-entry {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--aq-rule);
+}
+
+.aq-entry-name {
+  margin: 0;
+  color: var(--aq-ink-strong);
+  font: 500 13.5px/1.5 var(--aq-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.aq-entry-sub {
+  margin: 6px 0 0;
+  color: var(--aq-ink-muted);
+  font: 12px/1.5 var(--aq-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.aq-entry-desc {
+  margin: 0;
+  color: var(--aq-ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+ * Shared architectural controls (buttons, inputs, cards)
+ * ========================================================================== */
+.aq-card {
+  width: 100%;
+  padding: 24px;
+  border-radius: var(--aq-radius-lg);
+  background: var(--aq-surface);
+  border: 1px solid var(--aq-rule);
+}
+
+.aq-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--aq-control-h);
+  padding: 0 16px;
+  border-radius: var(--aq-radius);
+  border: 1px solid var(--aq-control-border);
+  background: transparent;
+  color: var(--aq-ink-strong);
+  font-family: var(--aq-font-mono);
+  font-size: 12.5px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--aq-ease), border-color 140ms var(--aq-ease), color 140ms var(--aq-ease);
+}
+
+.aq-btn:hover:not(:disabled) {
+  background: var(--aq-surface-hover);
+  border-color: var(--aq-ink-strong);
+}
+
+.aq-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.aq-btn--compact {
+  min-height: var(--aq-btn-compact-h);
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.aq-btn--primary {
+  background: var(--aq-ink-strong);
+  border-color: var(--aq-ink-strong);
+  color: var(--aq-bg);
+}
+
+.aq-btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+  background: var(--aq-ink-strong);
+  border-color: var(--aq-ink-strong);
+  color: var(--aq-bg);
+}
+
+.aq-btn--danger {
+  color: var(--aq-danger);
+  border-color: var(--aq-danger-border);
+}
+
+.aq-btn--danger:hover:not(:disabled) {
+  background: var(--aq-danger-bg);
+  border-color: var(--aq-danger);
+  color: var(--aq-danger);
+}
+
+.aq-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--aq-ink-muted);
+  font: 11.5px/1.4 var(--aq-font-mono);
+  letter-spacing: 0.06em;
+}
+
+.aq-input {
+  width: 100%;
+  min-height: var(--aq-control-h);
+  padding: 0 12px;
+  border-radius: var(--aq-radius);
+  border: 1px solid var(--aq-control-border);
+  background: var(--aq-surface-inset);
+  color: var(--aq-ink-strong);
+  font-family: var(--aq-font-mono);
+  font-size: 14px;
+  transition: border-color 140ms var(--aq-ease);
+}
+
+.aq-input:focus {
+  border-color: var(--aq-ink-strong);
+}
+
+.aq-turnstile-box {
+  margin: 16px 0;
+  min-height: 65px;
+  border-radius: var(--aq-radius);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.aq-turnstile-box:focus-within {
+  outline: 2px solid var(--aq-focus);
+  outline-offset: 2px;
+}
+
+.aq-status {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--aq-ink);
+}
+
+.aq-status.is-error {
+  color: var(--aq-danger);
+}
+
+/* Quiet shared footer */
+.aq-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--aq-rule-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  color: var(--aq-ink-muted);
+  font: 12px/1.5 var(--aq-font-mono);
+}
+
+.aq-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.aq-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--aq-ink-secondary);
+  text-decoration: none;
+}
+
+.aq-footer a:hover {
+  color: var(--aq-ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Text schematics (canonical box-drawing blocks) */
+.aq-schematic {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border-radius: var(--aq-radius);
+  border: 1px solid var(--aq-rule);
+  background: var(--aq-surface-inset);
+  color: var(--aq-ink);
+  font: 12.5px/1.55 var(--aq-font-mono);
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* Quiet legal footer strip for full-bleed optical surfaces (visualizer, computer) */
+.aq-quiet-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 11px/1.4 var(--aq-font-mono);
+  letter-spacing: 0.03em;
+  color: var(--aq-ink-muted);
+}
+
+.aq-quiet-legal a {
+  color: var(--aq-ink-muted);
+  text-decoration: none;
+  transition: color 140ms var(--aq-ease);
+}
+
+.aq-quiet-legal a:hover,
+.aq-quiet-legal a:focus-visible {
+  color: var(--aq-ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 404 page */
+.aq-not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .aq-input {
+    font-size: 16px; /* Prevent iOS Safari input-focus zoom in portrait and landscape */
+  }
+}
+
+@media (max-width: 640px) {
+  .aq-meta-row,
+  .aq-entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .aq-entry {
+    gap: 14px;
+    padding: 20px 0 24px;
+  }
+
+  .aq-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+</style>
+</head>
+<body class="aq-flex-shell">
+<a class="aq-skip" href="#main">skip to content</a>
+<nav class="bar bar--overlay" aria-label="Primary"><a class="home" href="https://aquariuslab.org/" aria-label="aquarius♒︎lab"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path d="M2.5 13.5 6.8 8.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5M2.5 23.5 6.8 18.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a><a href="https://aquariuslab.org/research">research</a><a href="https://visualizer.aquariuslab.org/">visualizer</a><a href="https://computer.aquariuslab.org/">computer</a><a href="https://bench.aquariuslab.org/">bench</a><a href="https://boot.aquariuslab.org/">boot</a><a href="https://account.aquariuslab.org/">account</a><a href="https://aquariuslab.org/donate">donate</a><a href="https://github.com/aquariuslab/aquarius">engine</a></nav>
+<main id="main" class="aq-sheet aq-sheet--narrow" tabindex="-1">
+  <p class="aq-kicker">404</p>
+  <h1 class="aq-title">not found</h1>
+  <p class="aq-lede">that page does not exist on aquarius♒︎lab.</p>
+  <div class="aq-not-found-actions">
+    <a class="aq-btn aq-btn--primary" href="https://visualizer.aquariuslab.org/">visualizer</a>
+    <a class="aq-btn" href="https://aquariuslab.org/"><span class="aq-brand">aquarius<span class="aq-sr">♒︎</span><svg class="aq-brand-glyph" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2.5 13.5 6.8 8.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5M2.5 23.5 6.8 18.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>lab</span> home</a>
+  </div>
+  <footer class="aq-footer">
+    <span><span class="aq-brand">aquarius<span class="aq-sr">♒︎</span><svg class="aq-brand-glyph" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2.5 13.5 6.8 8.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5M2.5 23.5 6.8 18.5l4.3 5 4.3-5 4.3 5 4.3-5 4.3 5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>lab</span></span>
+    <span class="aq-footer-links">
+      <a href="https://aquariuslab.org/terms">terms</a>
+      <a href="https://aquariuslab.org/privacy">privacy</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "backend": "metal",
+  "device": "Apple M1",
+  "particles": 262144,
+  "cycles_per_cfg": 16,
+  "checks_per_cfg": 4194304,
+  "mode": "two-dispatch-materialized-local-coords",
+  "probes": [
+    {"name": "pass_g_52bp_3ch", "pass": "G", "Bp": 17, "Bl": 20, "Ks": 32768, "Kv": 1, "bits_per_particle": 52.0000, "errors": 0, "margin_psi": 15.86, "margin_lam": 11.64, "margin_shell": 11.03, "max_err_psi_rad": 1.511e-06, "max_err_lam_rad": 2.575e-07, "max_err_shell_a": 3.874e-07, "ms": 24.09},
+    {"name": "pass_g_55.6bp_4ch_v12", "pass": "G", "Bp": 17, "Bl": 20, "Ks": 32768, "Kv": 12, "bits_per_particle": 55.5850, "errors": 0, "margin_psi": 15.27, "margin_lam": 11.84, "margin_shell": 11.95, "max_err_psi_rad": 1.570e-06, "max_err_lam_rad": 2.531e-07, "max_err_shell_a": 3.576e-07, "ms": 19.89},
+    {"name": "pass_h_53bp_3ch", "pass": "H", "Bp": 18, "Bl": 20, "Ks": 32768, "Kv": 1, "bits_per_particle": 53.0000, "errors": 0, "margin_psi": 12.28, "margin_lam": 12.41, "margin_shell": 23.89, "max_err_psi_rad": 9.758e-07, "max_err_lam_rad": 2.414e-07, "max_err_shell_a": 1.788e-07, "ms": 19.68},
+    {"name": "pass_h_54bp_3ch", "pass": "H", "Bp": 18, "Bl": 20, "Ks": 65536, "Kv": 1, "bits_per_particle": 54.0000, "errors": 0, "margin_psi": 12.60, "margin_lam": 11.91, "margin_shell": 14.34, "max_err_psi_rad": 9.509e-07, "max_err_lam_rad": 2.516e-07, "max_err_shell_a": 1.490e-07, "ms": 19.68},
+    {"name": "pass_h_56.6bp_4ch_v12", "pass": "H", "Bp": 18, "Bl": 20, "Ks": 32768, "Kv": 12, "bits_per_particle": 56.5850, "errors": 0, "margin_psi": 12.12, "margin_lam": 11.64, "margin_shell": 26.07, "max_err_psi_rad": 9.889e-07, "max_err_lam_rad": 2.575e-07, "max_err_shell_a": 1.639e-07, "ms": 18.99},
+    {"name": "pass_h_57.6bp_4ch_v12", "pass": "H", "Bp": 18, "Bl": 20, "Ks": 65536, "Kv": 12, "bits_per_particle": 57.5850, "errors": 0, "margin_psi": 13.02, "margin_lam": 11.84, "margin_shell": 11.95, "max_err_psi_rad": 9.202e-07, "max_err_lam_rad": 2.531e-07, "max_err_shell_a": 1.788e-07, "ms": 18.48},
+    {"name": "pass_h_58.6bp_4ch_probe", "pass": "H", "Bp": 19, "Bl": 20, "Ks": 65536, "Kv": 12, "bits_per_particle": 58.5850, "errors": 0, "margin_psi": 6.53, "margin_lam": 11.84, "margin_shell": 11.95, "max_err_psi_rad": 9.172e-07, "max_err_lam_rad": 2.531e-07, "max_err_shell_a": 1.788e-07, "ms": 18.19},
+    {"name": "pass_h_59.6bp_4ch_probe", "pass": "H", "Bp": 20, "Bl": 20, "Ks": 65536, "Kv": 12, "bits_per_particle": 59.5850, "errors": 0, "margin_psi": 3.02, "margin_lam": 12.26, "margin_shell": 11.95, "max_err_psi_rad": 9.919e-07, "max_err_lam_rad": 2.443e-07, "max_err_shell_a": 1.788e-07, "ms": 18.31}
+  ]
+}

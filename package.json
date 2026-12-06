@@ -1,0 +1,46 @@
+{
+  "name": "aquarius-visualizer",
+  "version": "1.3.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "npm run build && wrangler dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fixtures": "python3 scripts/export_fixtures.py",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "manifold-3d": "^3.5.5",
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.170.0"
+  },
+  "description": "Live 3D WebGPU/WebGL interactive visualizer for aquariuslab.org (Prototype 1.5.0 sapphire & PMMA vessels, Pass G/H particle kernels, and Theorem A18(c) quotient spine).",
+  "license": "MIT",
+  "homepage": "https://visualizer.aquariuslab.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aquariuslab/visualizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aquariuslab/visualizer/issues"
+  }
+}

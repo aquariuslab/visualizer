@@ -1,0 +1,20 @@
+Gate_ID,Test_Name,Physical_Metric,Target_Threshold,Measured_Value_Q24_or_SI,Null_Control_K0_Value,Delta_Active_vs_Null,Verification_Status,Ed25519_Digest_Ref,Notes
+G1-01,Midplane Pressure Minimum,r_star radius (mm),10.607,0,0,0,PENDING_BENCHTOP,TBD,Target 10.607 +/- 0.20 mm (R/sqrt(2) at R=15.00 mm)
+G1-02,Equal-Area Flow Split,Inner disc area ratio,0.5,0,0,0,PENDING_BENCHTOP,TBD,Verify inner rising disc == outer returning annulus via PIV
+G2-01,Native Carry Trit Plateaus,Distinct voltage/pressure levels,3,0,0,0,PENDING_BENCHTOP,TBD,"t(a,b) = a+b in {0=KILL, 1=PROP, 2=GEN} on 120 deg triodos"
+G2-02,NOR-to-NAND Kelvin Bias Margin,Bilateral margin fraction of dP,0.1667,0,0,0,PENDING_BENCHTOP,TBD,Pass >= 0.125 dP; theoretical peak 1/6 dP at midpoint
+G2-03,Mordell 3x Phase Tolerance,BER at +/-0.10 turn jitter,0.000001,0,0,0,PENDING_BENCHTOP,TBD,Fin 3 x Fin 4 margin = 1/8 vs 1/24 undivided
+G3-01,Thermomagnetic Vorticity Drive,Azimuthal omega sign flip on -dT,-1,0,0,0,PENDING_BENCHTOP,TBD,1.5M MnCl2 clear paramagnetic fluid + N52 coaxial radial |B|^2
+G3-02,Carnot Efficiency Compliance,Measured eta / (1 - Tc/Th),1,0,0,0,PENDING_BENCHTOP,TBD,Strict thermodynamic invariant: ratio <= 1.0
+G4-01,Theorem A12 Read Channel,cos(psi) lock-in R^2 fit,0.95,0,0,0,PENDING_BENCHTOP,TBD,Lock-in across N_coh cycles at optimal alpha* from aquarius_a12_sweep.py
+G4-02,Theorem A12 K=0 Null Control,Cylinder lock-in SNR,2,0,0,0,PENDING_BENCHTOP,TBD,Pass requires K=0 cylinder SNR < 2.0 (noise floor)
+G4-03,Theorem A12 Pairwise Blindness,Max single-mode-zeroed SNR,2,0,0,0,PENDING_BENCHTOP,TBD,"Zeroing rho_0, rho_1, or rho_2 individually must silence readout"
+G4-04,Theorem A12 Write Cumulant,Signed kappa_3 ratio vs Read,-1,0,0,0,PENDING_BENCHTOP,TBD,Opposite sign via Q_g = -K/S; unshifted coordinates cancel to noise floor
+BOM-01,Fluidic Body (PMMA + PFPE),Est Cost USD,145,145,0,0,BUDGET_LOCKED,N/A,240mm dia x 80mm CNC cast-PMMA split stack (aquarius_benchtop.scad; gamma=2.0 R_cut=15.32mm)
+BOM-02,Seals & Non-Magnetic Fasteners,Est Cost USD,25,25,0,0,BUDGET_LOCKED,N/A,Viton O-rings + 316SS/Ti M4
+BOM-03,Coaxial Magnetics & Bias Coils,Est Cost USD,65,65,0,0,BUDGET_LOCKED,N/A,12x N52 NdFeB + scalar bias coil
+BOM-04,Peltier Thermal Stack & RTDs,Est Cost USD,55,55,0,0,BUDGET_LOCKED,N/A,Dual TEC1-12706 + 4x PT1000
+BOM-05,MEMS Pressure & Optical Encoders,Est Cost USD,110,110,0,0,BUDGET_LOCKED,N/A,13x MEMS differential + 4x optical quadrature
+BOM-06,STM32H7/RP2350 Q24 Mezzanine,Est Cost USD,65,65,0,0,BUDGET_LOCKED,N/A,ADS1256 24-bit ADC + DAC8562 16-bit DAC + SPI/USB-C
+BOM-07,Working Fluid & PIV Tracers,Est Cost USD,20,20,0,0,BUDGET_LOCKED,N/A,ACS MnCl2 + DI water + 10um tracers
+BOM-TOTAL,Total Benchtop Prototype BOM,Sum USD,500,485,0,-15,UNDER_CAP,N/A,Target cap <= $500 ($15 reserve)

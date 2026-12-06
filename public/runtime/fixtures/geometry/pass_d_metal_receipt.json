@@ -1,0 +1,12 @@
+{
+  "backend": "metal",
+  "device": "Apple M1",
+  "n_machines": 1920,
+  "tests": {
+    "add8_persistent_coord_only": {"mode": "coordinate", "steps": 100, "mismatches": 0, "ms": 2.154},
+    "add8_word_fused": {"mode": "packed-coordinate-roundtrip", "steps": 1000, "mismatches": 0, "ms": 2.556, "steps_per_s": 7.512e+08},
+    "add32_word_fused": {"mode": "packed-coordinate-roundtrip", "steps": 1000, "mismatches": 0, "ms": 4.063, "steps_per_s": 4.726e+08},
+    "fib200_packed13": {"mode": "packed-coordinate-roundtrip", "steps": 1000, "junctions_per_step": 464, "mismatches": 0, "ms": 29.192, "steps_per_s": 6.577e+07, "sample_out_m0": [75, 237]}
+  },
+  "sample_world_pos_m0": [3.316303, 6.566125, -0.174274]
+}

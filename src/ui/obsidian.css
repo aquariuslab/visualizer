@@ -1,0 +1,798 @@
+/* Obsidian instrument UI: static hairlines, no time-driven decoration. */
+.aq-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.aq-bar {
+  box-sizing: border-box;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: max-content;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  padding: 0 9px;
+  gap: 7px;
+  overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(4, 6, 8, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: none;
+  transition: opacity 360ms var(--aq-ease, ease-out);
+}
+
+.aq-bar.is-visible,
+.aq-bar.is-idle {
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.aq-bar.is-visible {
+  opacity: 1;
+}
+
+.aq-bar.is-idle {
+  opacity: 0;
+  pointer-events: auto;
+}
+
+.aq-bar .aq-group {
+  gap: 4px;
+}
+
+.aq-bar .aq-btn,
+.aq-bar .aq-icon-btn {
+  appearance: none;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 22px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(235, 244, 248, 0.42);
+  font-family: var(--aq-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: none;
+}
+
+.aq-bar .aq-icon-btn {
+  width: 22px;
+  padding: 0;
+}
+
+.aq-bar .aq-btn:hover,
+.aq-bar .aq-icon-btn:hover,
+.aq-bar .aq-btn:focus-visible,
+.aq-bar .aq-icon-btn:focus-visible {
+  color: rgba(245, 251, 253, 0.9);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.aq-bar .aq-btn.is-active,
+.aq-bar .aq-icon-btn.is-active {
+  color: rgba(245, 251, 253, 0.94);
+  background: transparent;
+  box-shadow: none;
+}
+
+.aq-bar .aq-prototype-toggle {
+  gap: 4px;
+}
+
+.aq-bar .aq-prototype-word {
+  padding: 0 2px;
+  font-size: 10.5px;
+}
+
+.aq-prototype-slash {
+  color: rgba(255, 255, 255, 0.16);
+  font-family: var(--aq-font-mono, monospace);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.aq-bar .aq-f2-btn {
+  min-width: 25px;
+  color: rgba(235, 244, 248, 0.55);
+}
+
+.aq-bar .aq-shell-toggle {
+  font-size: 12px;
+}
+
+.aq-range {
+  height: 24px;
+  background: transparent;
+}
+
+.aq-range-explode {
+  width: 72px;
+}
+
+.aq-range::-webkit-slider-runnable-track {
+  height: 1px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.aq-range::-webkit-slider-thumb {
+  width: 5px;
+  height: 7px;
+  margin-top: -3px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(239, 248, 251, 0.72);
+  transition: none;
+}
+
+.aq-range::-webkit-slider-thumb:hover {
+  transform: none;
+}
+
+.aq-range::-moz-range-track {
+  height: 1px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.aq-range::-moz-range-thumb {
+  width: 5px;
+  height: 7px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(239, 248, 251, 0.72);
+}
+
+.aq-term {
+  left: max(24px, env(safe-area-inset-left));
+  right: auto;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: none;
+  width: min(520px, calc(100vw - 48px));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  background: rgba(4, 6, 8, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(229, 239, 243, 0.72);
+  font-size: 10.5px;
+  line-height: 1.4;
+  pointer-events: auto;
+}
+
+.aq-term-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 25px;
+  min-height: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.aq-term .aq-shell-note {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 9px;
+  overflow: hidden;
+  color: rgba(229, 239, 243, 0.42);
+  font-size: 9px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+.aq-term .aq-term-status {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  margin-left: auto;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: auto;
+}
+
+.aq-term .aq-term-airgap,
+.aq-term .aq-term-airgap.is-online {
+  color: rgba(229, 239, 243, 0.5);
+  font-size: 8.5px;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+.aq-term-signin-link {
+  color: rgba(229, 239, 243, 0.62);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-underline-offset: 2px;
+}
+
+.aq-term-signin-link:hover,
+.aq-term-signin-link:focus-visible {
+  color: rgba(245, 251, 253, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.34);
+}
+
+.aq-shell-collapse,
+.aq-shell-reopen {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(229, 239, 243, 0.46);
+  font-family: var(--aq-font-mono, monospace);
+  cursor: pointer;
+  animation: none;
+  transition: none;
+}
+
+.aq-shell-collapse {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 24px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.aq-shell-collapse:hover,
+.aq-shell-collapse:focus-visible,
+.aq-shell-reopen:hover,
+.aq-shell-reopen:focus-visible {
+  color: rgba(245, 251, 253, 0.94);
+  background: transparent;
+}
+
+.aq-term-out {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 78px;
+  min-height: 78px;
+  max-height: 78px;
+  margin: 0;
+  padding: 6px 9px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: rgba(229, 239, 243, 0.68);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.4;
+  text-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  pointer-events: auto;
+}
+
+.aq-term-form {
+  box-sizing: border-box;
+  min-height: 29px;
+  height: 29px;
+  padding: 0 9px;
+  gap: 7px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.aq-term-form:focus-within {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.aq-term-caret {
+  color: rgba(229, 239, 243, 0.52);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.aq-term-in {
+  height: 27px;
+  padding: 0;
+  color: rgba(239, 247, 250, 0.84);
+  font-size: 10.5px;
+  line-height: 27px;
+  caret-color: rgba(239, 247, 250, 0.84);
+}
+
+.aq-term-in::placeholder {
+  color: rgba(229, 239, 243, 0.25);
+}
+
+.aq-term.is-collapsed {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  overflow: visible;
+  border-radius: 999px;
+  animation: none;
+  transition: none;
+}
+
+.aq-term.is-collapsed .aq-shell-reopen {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 26px;
+  text-align: center;
+  animation: none;
+  transition: none;
+}
+
+.aq-explore {
+  margin: 0 0 12px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aq-explore-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 31px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.aq-explore-row:last-child {
+  border-bottom: 0;
+}
+
+.aq-explore-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+
+.aq-explore .aq-explore-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 25px;
+  min-height: 27px;
+  height: 27px;
+  margin: 1px 0;
+  padding: 3px 7px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(229, 239, 243, 0.42);
+  font-family: var(--aq-font-mono, monospace);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.aq-explore .aq-explore-btn:hover,
+.aq-explore .aq-explore-btn:focus-visible {
+  color: rgba(245, 251, 253, 0.86);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+}
+
+.aq-explore .aq-explore-btn.is-active,
+.aq-explore .aq-explore-btn[aria-pressed='true'] {
+  color: rgba(245, 251, 253, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.26);
+  background: transparent;
+}
+
+.aq-explore .aq-label {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+}
+
+.aq-explore-text {
+  color: inherit;
+  font: inherit;
+}
+
+.aq-explore-playback {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aq-explore-time {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+}
+
+.aq-explore .aq-range-time {
+  width: 82px;
+  height: 24px;
+}
+
+.aq-explore .aq-time-readout {
+  display: inline;
+  min-width: 31px;
+  padding: 0;
+  color: rgba(229, 239, 243, 0.4);
+  font-size: 9px;
+  line-height: 27px;
+}
+
+.aq-inspector {
+  width: 336px;
+  border-radius: 3px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(4, 6, 8, 0.88);
+  box-shadow: none;
+}
+
+.aq-watchdog-banner {
+  bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px));
+  border-radius: 2px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(4, 6, 8, 0.82);
+  box-shadow: none;
+}
+
+.aq-watchdog-resume {
+  border-radius: 0;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: transparent;
+}
+
+.aq-bios-splash {
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(64px, 11vh, 116px) 16px 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.aq-bios-splash-minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  color: rgba(235, 251, 255, 0.94);
+  font-family: var(--aq-font-mono, monospace);
+  text-align: center;
+  pointer-events: none;
+}
+
+.aq-bios-splash .aq-bios-glyph-wrap {
+  color: #edfcff;
+  text-shadow: 0 0 12px rgba(91, 222, 255, 0.18);
+}
+
+.aq-bios-splash .aq-bios-glyph {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.aq-bios-splash-line {
+  color: rgba(230, 244, 248, 0.54);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.aq-bios-splash-actions {
+  gap: 13px;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.aq-bios-splash-link {
+  appearance: none;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(230, 244, 248, 0.34);
+  font-family: var(--aq-font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.aq-bios-splash-link:hover,
+.aq-bios-splash-link:focus-visible {
+  color: rgba(237, 252, 255, 0.84);
+  border-bottom-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+}
+
+.aq-bios-modal-backdrop {
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.aq-bios-modal {
+  width: min(660px, 100%);
+  gap: 20px;
+  padding: 30px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  background: rgba(4, 6, 8, 0.97);
+  box-shadow: none;
+}
+
+.aq-bios-modal-head {
+  padding-bottom: 20px;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.aq-bios-section {
+  gap: 11px;
+}
+
+.aq-bios-modal .aq-bios-btn,
+.aq-bios-modal .aq-bios-ram-btn,
+.aq-bios-modal .aq-bios-close {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  background: transparent;
+  color: rgba(235, 244, 248, 0.66);
+  box-shadow: none;
+}
+
+.aq-bios-modal .aq-bios-btn:hover,
+.aq-bios-modal .aq-bios-ram-btn:hover,
+.aq-bios-modal .aq-bios-close:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: transparent;
+  color: rgba(245, 251, 253, 0.94);
+}
+
+.aq-bios-modal .aq-bios-btn--primary,
+.aq-bios-modal .aq-bios-btn--primary:hover,
+.aq-bios-modal .aq-bios-ram-btn.is-selected {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: transparent;
+  color: rgba(245, 251, 253, 0.94);
+}
+
+.aq-bios-target {
+  padding: 12px 14px;
+  border-radius: 0;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: transparent;
+}
+
+.aq-bios-target.is-selected {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: transparent;
+}
+
+.aq-bios-dropzone {
+  padding: 16px;
+  border-radius: 0;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+}
+
+.aq-bios-modal-foot {
+  padding-top: 20px;
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1100px) {
+  .aq-term:not(.is-collapsed) {
+    bottom: max(66px, calc(env(safe-area-inset-bottom) + 58px));
+  }
+}
+
+@media (max-width: 820px) {
+  .aq-bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    padding: 0 7px;
+    gap: 5px;
+    overflow: visible;
+    touch-action: manipulation;
+  }
+
+  .aq-bar .aq-btn,
+  .aq-bar .aq-icon-btn {
+    width: auto;
+    min-width: 22px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0 2px;
+    touch-action: manipulation;
+  }
+
+  .aq-bar .aq-icon-btn {
+    width: 22px;
+    padding: 0;
+  }
+
+  .aq-bar .aq-prototype-word {
+    width: auto;
+    padding: 0 1px;
+    font-size: 9.5px;
+  }
+
+  .aq-range {
+    height: 24px;
+  }
+
+  .aq-range-explode {
+    width: 50px;
+  }
+
+  .aq-term {
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    bottom: max(58px, calc(env(safe-area-inset-bottom) + 58px));
+    width: min(520px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    font-size: 10px;
+  }
+
+  .aq-term:not(.is-collapsed) {
+    bottom: max(58px, calc(env(safe-area-inset-bottom) + 58px));
+  }
+
+  .aq-term.is-collapsed {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .aq-term-out {
+    height: 70px;
+    min-height: 70px;
+    max-height: 70px;
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
+
+  .aq-term-in {
+    font-size: 16px;
+  }
+
+  .aq-term .aq-shell-note {
+    padding: 0 7px;
+    font-size: 8px;
+  }
+
+  .aq-term .aq-term-status {
+    padding: 0 5px;
+  }
+
+  .aq-inspector,
+  .aq-inspector--left {
+    width: auto;
+    max-width: none;
+  }
+
+  .aq-watchdog-banner {
+    bottom: max(98px, calc(env(safe-area-inset-bottom) + 90px));
+    white-space: normal;
+  }
+
+  .aq-bios-modal {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .aq-bar {
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .aq-range-explode {
+    width: 44px;
+  }
+
+  .aq-bios-splash {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .aq-bios-splash-line {
+    font-size: 8.5px;
+    letter-spacing: 0.025em;
+  }
+
+  .aq-bios-splash-actions {
+    flex-wrap: nowrap;
+    gap: 9px;
+  }
+
+  .aq-bios-splash-link {
+    font-size: 7.5px;
+  }
+}
+
+/* Shell body wrapper is layout-transparent; collapsed state hides it without unmounting hooks */
+.aq-term-body:not([hidden]) {
+  display: contents;
+}
+
+.aq-term-body[hidden] {
+  display: none !important;
+}
+
+/* Splash: the whisper line already says it; the two action links stay focusable for keyboard users only (UIF2) */
+.aq-bios-splash-actions:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Short viewports keep the slit to four calm lines */
+@media (max-height: 760px) and (min-width: 601px) {
+  .aq-term-out {
+    height: 62px;
+    min-height: 62px;
+    max-height: 62px;
+  }
+}

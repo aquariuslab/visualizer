@@ -1,0 +1,337 @@
+{
+  "schema": "aquarius.rv32ima-ir.v1",
+  "isa": "RV32IMA+Zicsr+Zicntr",
+  "source_commit": "099241cab7df8f81ffde6e5d79f82d5e87375404",
+  "external_wires": {
+    "const0": 0,
+    "const1": 1,
+    "phi1": 2,
+    "phi2": 3,
+    "instr_base": 4,
+    "instr_width": 32,
+    "mem_in_base": 36,
+    "mem_in_width": 32,
+    "meip": 68,
+    "count": 69
+  },
+  "counts": {
+    "total_signals": 41736,
+    "total_core_junctions": 41667,
+    "total_latches": 1621,
+    "latch_junctions": 12968,
+    "combinational_junctions": 28699,
+    "comb_fetch": 2394,
+    "comb_pre": 21796,
+    "comb_post": 4509,
+    "dag_depth": 295,
+    "core_structural_evals_per_cycle": 41667,
+    "core_relax_evals_per_cycle": 184315,
+    "blocks": {
+      "regfile_latches": 8192,
+      "regfile_read_trees": 5962,
+      "regfile_writeback": 3965,
+      "ctrl_csr_clint_m_latches": 4776,
+      "decode_imm": 571,
+      "alu_shifter": 2169,
+      "muldiv_unit": 3834,
+      "atomic_unit": 2322,
+      "csr_trap_clint": 6446,
+      "pc_mem_ctrl": 3430
+    }
+  },
+  "memory": {
+    "scheme": "A13",
+    "ram_base": 2147483648,
+    "ram_addr_bits": 22,
+    "ram_bytes": 16777216,
+    "ram_words": 4194304,
+    "ram_mb": 16,
+    "tree_junctions": 20971516,
+    "total_ram_junctions": 671088512,
+    "evals_per_word_read": 2880,
+    "mmio": {
+      "uart": {
+        "base": 268435456,
+        "size": 8
+      },
+      "clint": {
+        "base": 285212672,
+        "size": 65536
+      },
+      "syscon": {
+        "base": 286261248,
+        "size": 4
+      }
+    }
+  },
+  "bus_io": {
+    "need_fetch": 13349,
+    "mem_read_ram": 30842,
+    "mem_read_uart": 30846,
+    "mem_write_ram": 33720,
+    "mem_write_uart": 33722,
+    "mem_write_syscon": 33724,
+    "mem_size": [
+      30155,
+      30161
+    ],
+    "mem_addr": [
+      30052,
+      30055,
+      30058,
+      30061,
+      30064,
+      30067,
+      30070,
+      30073,
+      30076,
+      30079,
+      30082,
+      30085,
+      30088,
+      30091,
+      30094,
+      30097,
+      30100,
+      30103,
+      30106,
+      30109,
+      30112,
+      30115,
+      30118,
+      30121,
+      30124,
+      30127,
+      30130,
+      30133,
+      30136,
+      30139,
+      30142,
+      30145
+    ],
+    "mem_wdata": [
+      33727,
+      33730,
+      33733,
+      33736,
+      33739,
+      33742,
+      33745,
+      33748,
+      33751,
+      33754,
+      33757,
+      33760,
+      33763,
+      33766,
+      33769,
+      33772,
+      33775,
+      33778,
+      33781,
+      33784,
+      33787,
+      33790,
+      33793,
+      33796,
+      33799,
+      33802,
+      33805,
+      33808,
+      33811,
+      33814,
+      33817,
+      33820
+    ],
+    "m_active": 12187,
+    "m_done": 22808,
+    "wfi_sleep": 13307
+  },
+  "arch_state": {
+    "regs": {
+      "latch_offset": 0,
+      "count": 32,
+      "width": 32
+    },
+    "pc": {
+      "latch_offset": 1024,
+      "width": 32
+    },
+    "priv": {
+      "latch_offset": 1056,
+      "width": 1
+    },
+    "wfi": {
+      "latch_offset": 1057,
+      "width": 1
+    },
+    "mstatus": {
+      "mie": {
+        "latch_offset": 1058,
+        "width": 1
+      },
+      "mpie": {
+        "latch_offset": 1059,
+        "width": 1
+      },
+      "mpp": {
+        "latch_offset": 1060,
+        "width": 1
+      }
+    },
+    "mie": {
+      "msie": {
+        "latch_offset": 1061,
+        "width": 1
+      },
+      "mtie": {
+        "latch_offset": 1062,
+        "width": 1
+      },
+      "meie": {
+        "latch_offset": 1063,
+        "width": 1
+      }
+    },
+    "mtvec": {
+      "base": {
+        "latch_offset": 1064,
+        "width": 30,
+        "shift_left": 2
+      },
+      "mode": {
+        "latch_offset": 1094,
+        "width": 1
+      }
+    },
+    "mcounteren": {
+      "latch_offset": 1095,
+      "width": 3
+    },
+    "mcountinhibit": {
+      "cy": {
+        "latch_offset": 1098,
+        "width": 1
+      },
+      "ir": {
+        "latch_offset": 1099,
+        "width": 1
+      }
+    },
+    "mscratch": {
+      "latch_offset": 1100,
+      "width": 32
+    },
+    "mepc": {
+      "latch_offset": 1132,
+      "width": 30,
+      "shift_left": 2
+    },
+    "mcause": {
+      "latch_offset": 1162,
+      "width": 32
+    },
+    "mtval": {
+      "latch_offset": 1194,
+      "width": 32
+    },
+    "mcycle": {
+      "latch_offset": 1226,
+      "width": 64
+    },
+    "minstret": {
+      "latch_offset": 1290,
+      "width": 64
+    },
+    "mtime": {
+      "latch_offset": 1354,
+      "width": 64
+    },
+    "mtimecmp": {
+      "latch_offset": 1418,
+      "width": 64
+    },
+    "msip": {
+      "latch_offset": 1482,
+      "width": 1
+    },
+    "lr_valid": {
+      "latch_offset": 1483,
+      "width": 1
+    },
+    "lr_addr": {
+      "latch_offset": 1484,
+      "width": 30,
+      "shift_left": 2
+    },
+    "m_active": {
+      "latch_offset": 1514,
+      "width": 1
+    },
+    "latch_init_words_u64": [
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000180000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0xfffffffffffffc00",
+      "0x00000000000003ff",
+      "0x0000000000000000",
+      "0x0000000000000000"
+    ]
+  },
+  "native_schedule": {
+    "vec_ops": 445,
+    "vec_gates": 13813,
+    "scal_ops": 14886,
+    "pack_ops": 10,
+    "extract_ops": 3074,
+    "vec_slots": 503,
+    "scal_slots": 2325,
+    "latch_direct_vec_banks": 0
+  },
+  "blobs": {
+    "gates_fetch.bin": {
+      "bytes": 14364,
+      "sha256": "b04bb397dc5300cff657f63e3e50f6fe646d0c1edc4929e7d3c5d8d22a5991d3",
+      "format": "u16x3_le[dst,a,b]",
+      "count": 2394
+    },
+    "gates_pre.bin": {
+      "bytes": 130776,
+      "sha256": "7edf45cfd08e6c2372e5e64957e2969833956116f3b8e86854c2b5749d54c925",
+      "format": "u16x3_le[dst,a,b]",
+      "count": 21796
+    },
+    "gates_post.bin": {
+      "bytes": 27054,
+      "sha256": "aed6391dd73d902714697aee3672f92480119f0d5a9fa16cee404a22488d9787",
+      "format": "u16x3_le[dst,a,b]",
+      "count": 4509
+    },
+    "latches.bin": {
+      "bytes": 32420,
+      "sha256": "87d50e70e0b612d4657994c5ded254a8d4edd138c8c32e3cd93c5faa84d54b51",
+      "format": "u16x10_le[sm,rm,qm,qmb,ss,rs,q,qb,d_in,init_val]",
+      "count": 1621
+    }
+  },
+  "levels_sha256": "a61dd39eac5b3fc1101e8d5f4dae850d5192240d2cdafbd00339ee6c85b73653"
+}
