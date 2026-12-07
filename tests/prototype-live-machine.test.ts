@@ -52,6 +52,11 @@ describe('Wave 1 N04/N05/N06 — PrototypeLiveMachine, BIOS Sideloader & Airgap'
     expect(snap.substrateHeartbeatCount).toBeGreaterThanOrEqual(1);
     expect(snap.solver.stepCount).toBeGreaterThanOrEqual(1);
     expect(snap.solver.simulationTimeUs).toBeGreaterThan(0);
+
+    // Primary interactive default is native Pass H / softerspace while RV32IMA & AQ-8R remain selectable
+    expect(snap.bios.selectedTargetId).toBe('softspace-pass-h-native');
+    const targetIds = snap.bios.builtinTargets.map((t) => t.id);
+    expect(targetIds).toEqual(['softspace-pass-h-native', 'linux-6.5.12-rv32ima', 'aq8r-monitor']);
     machine.dispose();
   });
 

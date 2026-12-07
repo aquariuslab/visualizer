@@ -1,5 +1,7 @@
-# Repository Invariants (Read First)
+# repository invariants (read first)
 
-- **Exact Live Site Parity:** `aquariuslab/visualizer` is the public source for `visualizer.aquariuslab.org`. Keep `npm install && npm run dev`, `npm test`, and `npm run build` working cleanly from a fresh checkout with zero local-machine paths or private dependencies.
-- **Optical Restraint & Negative Space:** Maintain pure-black OLED negative space, `viewport-fit=cover` edge-to-edge mobile framing, and physically coupled particle/vessel rendering. Eliminate boxed dashboard clutter and redundant labels.
-- **Clean Verification:** Pass `npm test`, `npm run build`, and `~/.local/bin/colony-invariant-gate` before pushing.
+- **single continuity entry:** Enter through `colony-enter --status` (`mnemos` standing anchors -> `ctrlissues` company cursor -> `00-CONTROL/DIRECTIVES.md`).
+- **upstream primitive:** Grounded in `Paper 2.2.0` (`290` Lean `4.35.0` declarations across `22` modules, Theorems `A0–A26`, DOI `10.5281/zenodo.24888654`) and IETF `draft-lmtlssss-softspace-01` (`softspace`, `softerspace` `N2`–`N5`, `softspace` v2 `IMP-1`–`IMP-6`, Submission `173818`).
+- **pure `softspace` reference corpus:** Consult `~/Projects/softspace-program-training-examples` for canonical bijective cavity and reversible circuit patterns.
+- **live site parity & native `softspace` default:** `aquariuslab/visualizer` is the public source for `visualizer.aquariuslab.org`. Lead with native Pass H / `softerspace` (`stackedV2LiveBinding` + active 12-vessel particle circulation) as the primary interactive mode while keeping RV32IMA Linux 6.5.12 and AQ-8R intact as selectable targets. Maintain pure-black OLED negative space, `viewport-fit=cover` edge-to-edge mobile framing, and physically coupled particle/vessel rendering. Verify with `npm test` and `npm run build` from a clean checkout with zero local host paths.
+- **lowercase brand, affirmative metrology & gate:** Keep all ecosystem names lowercase (`colony`, `colony.technology`, `softspace`, `softerspace`, `aquarius`, `denserender`, `particleaccelerator`, `minefield`, `frac`, `pricklypair`, `httpc`, `speedrunpapi`), frame statements affirmatively (`negative_control`, `state_mismatch`, `altered`, `nonconforming_peer`), and verify with `~/.local/bin/colony-invariant-gate` before committing.

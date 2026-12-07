@@ -16,6 +16,7 @@
  *   1. Canonical Aquarius dual-wave glyph (`M2.5 13.5 6.8 8.5...`) BIOS splash screen
  *      with a 1,400 ms interactive window (`Press F2 / B for BIOS`, `Enter` to skip).
  *   2. Built-in boot targets:
+ *        - `softspace-pass-h-native`: Native Pass H / softerspace Cavity (IETF draft-lmtlssss-softspace-01)
  *        - `linux-6.5.12-rv32ima`: Linux 6.5.12 RV32IMA on Particle Junctions
  *        - `aq8r-monitor`: AQ-8R 180,737-Junction Monitor
  *   3. Custom OS Sideloading:
@@ -91,6 +92,7 @@ export type BiosState =
   | "RUNNING";
 
 export type BuiltinBiosTargetId =
+  | "softspace-pass-h-native"
   | "linux-6.5.12-rv32ima"
   | "aq8r-monitor";
 
@@ -101,7 +103,7 @@ export interface BiosBootTargetSpec {
   readonly label: string;
   readonly shortLabel: string;
   readonly description: string;
-  readonly isa: "rv32ima" | "aq8r";
+  readonly isa: "pass-h-native" | "rv32ima" | "aq8r";
   readonly builtin: boolean;
   readonly defaultRamBytes: number;
   readonly minRamBytes: number;
@@ -113,6 +115,22 @@ export interface BiosBootTargetSpec {
 }
 
 export const BUILTIN_BIOS_TARGETS: readonly BiosBootTargetSpec[] = Object.freeze([
+  Object.freeze({
+    id: "softspace-pass-h-native" as const,
+    label: "Native Pass H / softerspace Cavity (draft-lmtlssss-softspace-01)",
+    shortLabel: "Pass H / softerspace",
+    description:
+      "Primary native Pass H / softerspace 12-vessel particle circulation and Theorem A17/A18(c) quotient spine.",
+    isa: "pass-h-native" as const,
+    builtin: true,
+    defaultRamBytes: SUBSTRATE_MIN_LINUX_RAM_BYTES,
+    minRamBytes: 65_536,
+    defaultImagePath: null,
+    defaultDtbPath: null,
+    supportsCustomDtb: false,
+    supportsInitrd: false,
+    coreLogicalJunctions: 0,
+  }),
   Object.freeze({
     id: "linux-6.5.12-rv32ima" as const,
     label: "Linux 6.5.12 RV32IMA on Particle Junctions",
@@ -951,7 +969,7 @@ export class AquariusBiosBootloader {
 
   constructor(opts: BiosBootloaderOptions = {}) {
     this.splashWindowMs = Math.max(0, Math.floor(opts.splashWindowMs ?? AQUARIUS_BIOS_SPLASH_WINDOW_MS));
-    this.selectedTargetId = opts.defaultTargetId ?? "linux-6.5.12-rv32ima";
+    this.selectedTargetId = opts.defaultTargetId ?? "softspace-pass-h-native";
     this.substrateEnvelope = opts.substrateEnvelope ?? null;
     const probedMax =
       opts.maxGuestRamBytes ??
@@ -1133,7 +1151,7 @@ export class AquariusBiosBootloader {
     this.customBundle = null;
     this.customValidation = null;
     if (this.selectedTargetId === "custom-sideload") {
-      this.selectedTargetId = "linux-6.5.12-rv32ima";
+      this.selectedTargetId = "softspace-pass-h-native";
     }
     this.lastError = null;
     this.emit();

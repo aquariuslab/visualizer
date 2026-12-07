@@ -70,6 +70,7 @@ export type PrototypeLivePhase =
   | 'bios-menu'
   | 'loading-os'
   | 'booting-os'
+  | 'softspace-running'
   | 'linux-running'
   | 'aq8r-running';
 
@@ -222,7 +223,7 @@ export class PrototypeLiveMachine {
     this.autoBootOnSplashExpiry = opts.autoBootOnSplashExpiry ?? true;
     this.bios = new AquariusBiosBootloader({
       splashWindowMs: opts.splashWindowMs ?? AQUARIUS_BIOS_SPLASH_WINDOW_MS,
-      defaultTargetId: 'linux-6.5.12-rv32ima',
+      defaultTargetId: 'softspace-pass-h-native',
     });
 
     this.unsubBios = this.bios.subscribe(() => this.emit());
@@ -488,7 +489,13 @@ export class PrototypeLiveMachine {
       return;
     }
 
-    // 3. AQ-8R 180,737-junction monitor mode
+    // 3. Native Pass H / softerspace primary interactive mode (12-vessel circulation + stackedV2LiveBinding)
+    if (biosSnap.selectedTargetId === 'softspace-pass-h-native') {
+      this.executeSubstrateHeartbeat(frameTimeMs, 128);
+      return;
+    }
+
+    // 4. AQ-8R 180,737-junction monitor mode
     if (biosSnap.selectedTargetId === 'aq8r-monitor') {
       const tel = aq8rBridge.getTelemetry();
       const causalDtUs = 0.02;
@@ -638,6 +645,32 @@ export class PrototypeLiveMachine {
     this.lastNotice = null;
 
     try {
+      if (activePlan.target.id === 'softspace-pass-h-native') {
+        this.bios.markBootingOnParticles(
+          'Initializing native Pass H / softerspace 12-vessel cavity circulation (draft-lmtlssss-softspace-01).'
+        );
+        try {
+          const v2Snap =
+            stackedV2LiveBinding.getDisplayedSnapshot() ?? (await stackedV2LiveBinding.initialize());
+          this.solver.recordEngineFeedback(v2Snap.feedback);
+          if (v2Snap.inspectedParticle) {
+            this.solver.setActivePhase12Mask(v2Snap.inspectedParticle.phase12);
+          }
+        } catch {
+          // Continue with verified vessel-local Pass H circulation
+        }
+        if (this.computeRunning) {
+          this.executeSubstrateHeartbeat(16.667, 128);
+        }
+        this.bios.markRunning(
+          'Native Pass H / softerspace cavity running live on Prototype 1.5.0 (RV32IMA Linux & AQ-8R selectable in BIOS).'
+        );
+        this.lastNotice =
+          'Active mode: Native Pass H / softerspace (draft-lmtlssss-softspace-01, Paper 2.2.0).';
+        this.emit();
+        return this.getSnapshot();
+      }
+
       if (activePlan.target.id === 'aq8r-monitor') {
         aq8rBridge.reset();
         this.bios.markBootingOnParticles('AQ-8R 180,737-junction monitor initialized on particle substrate.');
@@ -754,6 +787,15 @@ export class PrototypeLiveMachine {
    */
   async sendShellCommand(command: string): Promise<void> {
     const biosState = this.bios.getSnapshot();
+    if (biosState.selectedTargetId === 'softspace-pass-h-native') {
+      const trimmed = command.trim().toLowerCase();
+      if (trimmed === 'crt' || trimmed === 'pulse' || trimmed === 'step') {
+        await this.triggerCrtPulse();
+      } else if (this.computeRunning) {
+        this.executeSubstrateHeartbeat(16.667, 128);
+      }
+      return;
+    }
     if (biosState.selectedTargetId === 'aq8r-monitor') {
       aq8rBridge.submitCommandLine(command);
       if (this.computeRunning) {
@@ -845,6 +887,8 @@ export class PrototypeLiveMachine {
       phase = 'loading-os';
     } else if (bios.state === 'BOOT_ON_PARTICLES') {
       phase = 'booting-os';
+    } else if (bios.selectedTargetId === 'softspace-pass-h-native') {
+      phase = 'softspace-running';
     } else if (bios.selectedTargetId === 'aq8r-monitor') {
       phase = 'aq8r-running';
     } else {
@@ -852,9 +896,13 @@ export class PrototypeLiveMachine {
     }
 
     const uartTranscript =
-      bios.selectedTargetId === 'aq8r-monitor'
-        ? aq8rBridge.getTranscript()
-        : this.runtimeBinding.getUartTranscript();
+      bios.selectedTargetId === 'softspace-pass-h-native'
+        ? `[softspace] native Pass H / softerspace active (draft-lmtlssss-softspace-01, Paper 2.2.0)\n` +
+          `heartbeats=${this.substrateHeartbeatCount} · solver_steps=${solver.stepCount} · digest=${stackedV2?.outputDigest64 ?? 'pending'}\n` +
+          `targets: Pass H / softerspace (active) | Linux 6.5.12 RV32IMA | AQ-8R Monitor\n`
+        : bios.selectedTargetId === 'aq8r-monitor'
+          ? aq8rBridge.getTranscript()
+          : this.runtimeBinding.getUartTranscript();
 
     return {
       phase,

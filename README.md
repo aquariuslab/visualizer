@@ -2,7 +2,7 @@
 
 Open-source live 3D visualizer serving [`visualizer.aquariuslab.org`](https://visualizer.aquariuslab.org).
 
-Anyone can run the exact site locally, inspect the 3D optical/CAD vessel scenes (`Prototype 1.5.0` monocrystalline sapphire and benchtop `240 × 80 mm` PMMA $D_{12}$ ring), exercise the browser particle kernels (`Pass G` / `Pass H` and `Theorem A18(c)` quotient spine), and open pull requests to elevate the visual craft, shader optics, negative-space restraint, mobile layout, or runtime performance.
+Anyone can run the exact site locally, inspect the 3D optical/CAD vessel scenes (`Prototype 1.5.0` monocrystalline sapphire and benchtop `240 × 80 mm` PMMA $D_{12}$ ring), run native `Pass H` / `softerspace` circulation (`draft-lmtlssss-softspace-01`, Submission `173818`, `Theorem A18(c)` quotient spine) as the primary interactive mode alongside selectable `Linux 6.5.12 RV32IMA` and `AQ-8R` targets, and open pull requests to elevate visual craft, shader optics, negative-space restraint, mobile layout, or runtime performance.
 
 ## Run Locally (Exact Live Site)
 
@@ -41,9 +41,10 @@ npm run preview
 
 PRs improving visual quality, optical realism, shader performance, pure-black OLED negative space, edge-to-edge mobile responsiveness (`viewport-fit=cover`), accessibility, or runtime fidelity are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local checks and PR guidelines. Every pull request runs `npm test` and `npm run build` automatically in GitHub Actions.
 
-## Connected Aquarius Stack
+## Connected `aquarius` Stack
 
-- **Paper `2.2.0` (`290` Lean `4.35.0` proofs across `22` modules, Theorems `A0–A26`):** [`aquariuslab/aquarius`](https://github.com/aquariuslab/aquarius) · [`aquariuslab.org`](https://aquariuslab.org)
+- **Paper `2.2.0` (`290` Lean `4.35.0` proofs across `22` modules, Theorems `A0–A26`, DOI `10.5281/zenodo.24888654`):** [`aquariuslab/aquarius`](https://github.com/aquariuslab/aquarius) · [`aquariuslab.org`](https://aquariuslab.org)
+- **IETF `draft-lmtlssss-softspace-01` (`softspace` & `softerspace`, Submission `173818`):** [`datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01`](https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01)
 - **Live Visualizer:** [`visualizer.aquariuslab.org`](https://visualizer.aquariuslab.org)
 - **Headless Particle Computer:** [`computer.aquariuslab.org`](https://computer.aquariuslab.org)
 - **AquariusMark Benchmarks:** [`bench.aquariuslab.org`](https://bench.aquariuslab.org)
