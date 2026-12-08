@@ -2,7 +2,7 @@
 
 Open-source live 3D visualizer serving [`visualizer.aquariuslab.org`](https://visualizer.aquariuslab.org).
 
-Anyone can run the exact site locally, inspect the 3D optical/CAD vessel scenes (`Prototype 1.5.0` monocrystalline sapphire and benchtop `240 × 80 mm` PMMA $D_{12}$ ring), run native `Pass H` / `softerspace` circulation (`draft-lmtlssss-softspace-01`, Submission `173836`, `Theorem A18(c)` quotient spine) as the primary interactive mode alongside selectable `Linux 6.5.12 RV32IMA` and `AQ-8R` targets, and open pull requests to elevate visual craft, shader optics, negative-space restraint, mobile layout, or runtime performance.
+Anyone can run the exact site locally, inspect the 3D optical/CAD vessel scenes (`Prototype 1.5.0` monocrystalline sapphire and benchtop `240 × 80 mm` PMMA $D_{12}$ ring), run native `Pass H` / `softerspace` circulation (`draft-lmtlssss-softspace-02`, Submission `173840`, `Theorem A18(c)` quotient spine) as the primary interactive mode alongside selectable `Linux 6.5.12 RV32IMA` and `AQ-8R` targets, and open pull requests to elevate visual craft, shader optics, negative-space restraint, mobile layout, or runtime performance.
 
 ## Run Locally (Exact Live Site)
 
@@ -44,7 +44,7 @@ PRs improving visual quality, optical realism, shader performance, pure-black OL
 ## Connected `aquarius` Stack
 
 - **Paper `2.2.0` (`290` Lean `4.35.0` proofs across `22` modules, Theorems `A0–A26`, DOI `10.5281/zenodo.24958314`):** [`aquariuslab/aquarius`](https://github.com/aquariuslab/aquarius) · [`aquariuslab.org`](https://aquariuslab.org)
-- **IETF `draft-lmtlssss-softspace-01` (`softspace` & `softerspace`, Submission `173836`):** [`datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01`](https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01)
+- **IETF `draft-lmtlssss-softspace-02` (`softspace` & `softerspace`, Submission `173840`):** [`datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-02`](https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-02)
 - **Live Visualizer:** [`visualizer.aquariuslab.org`](https://visualizer.aquariuslab.org)
 - **Headless Particle Computer:** [`computer.aquariuslab.org`](https://computer.aquariuslab.org)
 - **AquariusMark Benchmarks:** [`bench.aquariuslab.org`](https://bench.aquariuslab.org)
